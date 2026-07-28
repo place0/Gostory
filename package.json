@@ -1,0 +1,23 @@
+{
+  "name": "gostory",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/place0/Gostory.git"
+  },
+  "keywords": [],
+  "bugs": {
+    "url": "https://github.com/place0/Gostory/issues"
+  },
+  "homepage": "https://github.com/place0/Gostory#readme",
+  "dependencies": {
+    "rss-parser": "^3.13.0"
+  }
+}

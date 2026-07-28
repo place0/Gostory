@@ -1,0 +1,42 @@
+name: Readme Update
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-update
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Update README
+        id: readme
+        run: npm start
+
+      - name: Commit README
+        env:
+          LATEST: ${{ steps.readme.outputs.latest }}
+        run: |
+          git config --local user.name "place0"
+          git config --local user.email "92686180+place0@users.noreply.github.com"
+          git add .
+          git diff --staged --quiet && echo "새 글 없음" && exit 0
+          git commit -m "post: ${LATEST:-update README}"
+          git push
